@@ -1,0 +1,20 @@
+# Dependencies — reinstall with `npm install`, no need to track these
+node_modules/
+
+# Build output — regenerated on every build
+dist/
+
+# Vite caches and temp files
+.vite/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor configs
+.vscode/
+*.swp
+
+# Environment variables (keep secrets out of git)
+.env
+.env.local

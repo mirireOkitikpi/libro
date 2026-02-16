@@ -1,0 +1,137 @@
+/* ============================
+   RSVP Display — "The Page"
+   ============================ */
+
+.rsvp-display-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 300px;
+  position: relative;
+  user-select: none;
+  padding-bottom: 8vh;
+}
+
+.rsvp-word-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  padding: var(--space-2xl) var(--space-xl);
+  background: rgba(26, 23, 20, 0.3);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-inset-page);
+}
+
+/* Alignment guide — warm gold center line */
+.rsvp-word-container::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 1px;
+  height: calc(100% - 24px);
+  background: linear-gradient(to bottom,
+      var(--accent-gold) 0%,
+      transparent 25%,
+      transparent 75%,
+      var(--accent-gold) 100%);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* Top tick mark */
+.rsvp-word-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 2px;
+  background: var(--accent-gold);
+  border-radius: 0 0 2px 2px;
+  opacity: 0.4;
+}
+
+.rsvp-bottom-tick {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 2px;
+  background: var(--accent-gold);
+  border-radius: 2px 2px 0 0;
+  opacity: 0.4;
+}
+
+/* Word text — Literata serif for reading */
+.rsvp-word {
+  font-family: var(--font-reading);
+  font-size: var(--font-size-display);
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  transition: opacity 60ms ease, transform 60ms ease;
+  animation: wordReveal 80ms ease forwards;
+}
+
+.rsvp-char {
+  display: inline-block;
+  color: var(--text-primary);
+}
+
+.rsvp-char.orp {
+  color: var(--orp-color);
+  text-shadow: 0 0 25px var(--orp-glow);
+  font-weight: 700;
+}
+
+/* Idle state */
+.rsvp-idle-text {
+  font-family: var(--font-ui);
+  font-size: var(--font-size-lg);
+  color: var(--text-muted);
+  text-align: center;
+  animation: gentlePulse 2.5s ease-in-out infinite;
+  letter-spacing: 0.02em;
+}
+
+/* Complete state */
+.rsvp-complete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  animation: fadeInScale 0.5s ease forwards;
+}
+
+.rsvp-complete .ornament-rule {
+  font-size: 1.2rem;
+}
+
+.rsvp-complete-text {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: 400;
+  color: var(--success);
+}
+
+.rsvp-complete-sub {
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.rsvp-complete-sub kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
